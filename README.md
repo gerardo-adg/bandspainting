@@ -9,8 +9,8 @@ Everything you'd normally change is in **`src/site.config.ts`**: business name, 
 |---|---|
 | Services, questions and answers | `src/components/Quiz.astro` |
 | Headline, hero and "How it works" | `src/pages/index.astro` |
-| Brand colors and fonts | `src/layouts/Base.astro` (`:root`) — Alfa Slab One (headline), Roboto Slab (titles), Manrope (body) |
-| Hero photo | `src/assets/photos/hero-light.jpg` (Unsplash license, free for commercial use) |
+| Brand colors and fonts | `src/layouts/Base.astro` (`:root`) — Gilda Display (headings), Zen Antique (spaced labels), Manrope (body), matching bandspaintinginc.com |
+| Hero photos | `src/assets/photos/hero-desktop.jpg` (B&S job photo from their website) and `hero-mobile.jpg` (provided by the client team) |
 | Logo | `src/assets/logo.png` |
 
 ## Run locally

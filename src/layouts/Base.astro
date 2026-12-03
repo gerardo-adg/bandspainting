@@ -20,7 +20,7 @@ const pixelId = site.metaPixelId;
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Roboto+Slab:wght@700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Zen+Antique&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   {pixelId && (
     <script is:inline define:vars={{ pixelId }}>
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -40,19 +40,21 @@ const pixelId = site.metaPixelId;
 
 <style is:global>
   :root{
-    --black:#0b0f17;       /* logo black */
-    --navy:#07172b;
-    --navy-2:#0c2747;
-    --brand:#0063ac;
-    --brand-600:#00548f;
-    --brand-50:#eaf3fb;
+    /* Matches bandspaintinginc.com: charcoal + black with a light blue accent */
+    --black:#141414;
+    --navy:#1c1c1c;        /* hero / dark sections (charcoal) */
+    --brand:#3d7fd1;       /* progress, checks, links */
+    --brand-600:#2f6bb8;
+    --brand-50:#eef4fc;
+    --accent:#66a2eb;      /* website's light blue */
     --sky:#9fd0ff;
     --cream:#f7f4ee;
-    --ink:#0d1626;
+    --ink:#1c1c1c;
     --muted:#5d6778;
     --line:#e4e7ed;
-    --display:'Alfa Slab One', 'Roboto Slab', Rockwell, Georgia, serif;   /* main headline (matches logo) */
-    --serif:'Roboto Slab', Rockwell, Georgia, serif;                     /* questions & section titles */
+    --display:'Gilda Display', Georgia, serif;   /* headings (same as the website) */
+    --serif:'Gilda Display', Georgia, serif;
+    --caps:'Zen Antique', Georgia, serif;        /* spaced uppercase labels (website menu font) */
     --sans:Manrope, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}

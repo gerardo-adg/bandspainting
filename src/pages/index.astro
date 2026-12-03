@@ -6,10 +6,11 @@ import Proof from '../components/Proof.astro';
 import Reviews from '../components/Reviews.astro';
 import { site } from '../site.config';
 import logo from '../assets/logo.png';
-import heroImg from '../assets/photos/hero-light.jpg';
+import heroDesk from '../assets/photos/hero-desktop.jpg';   // B&S job photo from their website
+import heroMob from '../assets/photos/hero-mobile.jpg';
 
-const heroLg = await getImage({ src: heroImg, width: 1920, format: 'webp', quality: 74 });
-const heroSm = await getImage({ src: heroImg, width: 900, format: 'webp', quality: 70 });
+const heroLg = await getImage({ src: heroDesk, width: 1920, format: 'webp', quality: 74 });
+const heroSm = await getImage({ src: heroMob, width: 1000, format: 'webp', quality: 72 });
 const tel = site.phone.replace(/[^\d+]/g, '');
 
 const steps = [
@@ -76,12 +77,13 @@ const steps = [
     .logo{height:64px}
   }
 
+  /* Mobile: lantern photo at the top, fading to charcoal behind the quiz */
   .hero{position:relative;color:#fff;background-color:var(--navy);
-    background-image:linear-gradient(180deg,rgba(7,23,43,.88) 0%,rgba(7,23,43,.94) 45%,var(--navy) 80%),var(--hero-sm);
-    background-size:100% 100%,cover;background-position:center,center 35%;background-repeat:no-repeat}
+    background-image:linear-gradient(180deg,rgba(20,20,20,.5) 0,rgba(20,20,20,.72) 260px,var(--navy) 600px),var(--hero-sm);
+    background-size:100% 100%,auto 640px;background-position:center,62% top;background-repeat:no-repeat}
   @media (min-width:900px){
-    .hero{background-image:linear-gradient(90deg,rgba(7,23,43,.97) 0%,rgba(7,23,43,.9) 45%,rgba(7,23,43,.55) 100%),var(--hero-lg);
-      background-size:100% 100%,cover;background-position:center,right 40%}
+    .hero{background-image:linear-gradient(90deg,rgba(20,20,20,.86) 0%,rgba(20,20,20,.72) 45%,rgba(20,20,20,.35) 100%),var(--hero-lg);
+      background-size:100% 100%,cover;background-position:center,center 35%}
   }
   .hero-in{max-width:1180px;margin:0 auto;padding:26px 16px 44px;display:grid;gap:22px}
   @media (min-width:900px){
@@ -95,41 +97,40 @@ const steps = [
   @media (min-width:900px){
     .pitch{text-align:left;container-type:inline-size}
     /* Scale the headline with the column so "Painting Estimate" stays on one line */
-    .pitch h1{font-size:min(56px,10.3cqi)}
+    .pitch h1{font-size:min(64px,11.6cqi)}
     .pitch h1 em{white-space:nowrap}
   }
-  .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.01em;
-    background:var(--brand);color:#fff}
-  .pill svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-  h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,8.6vw,62px);line-height:1.08;letter-spacing:-.005em;margin:16px 0 0;color:#fff}
-  /* White letters with a logo-blue outline (stroke painted behind the fill) */
-  h1 em{font-style:normal;color:#fff;-webkit-text-stroke:.09em var(--brand);paint-order:stroke fill;
-    text-decoration:underline;text-decoration-color:var(--brand);text-decoration-thickness:.07em;
-    text-underline-offset:.14em;text-decoration-skip-ink:auto}
-  .lead{margin-top:14px;font-size:clamp(16px,4vw,19px);color:rgba(255,255,255,.82);font-weight:500}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:2px;border:1px solid rgba(255,255,255,.5);
+    font-family:var(--caps);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#fff}
+  .pill svg{width:15px;height:15px;flex:none;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  h1{font-family:var(--display);font-weight:400;font-size:clamp(36px,8.6vw,64px);line-height:1.08;margin:16px 0 0;color:#fff}
+  /* Light blue rule under "Painting Estimate" */
+  h1 em{font-style:normal;display:inline-block;padding-bottom:6px;border-bottom:2px solid var(--accent)}
+  .lead{margin-top:14px;font-family:var(--caps);font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+  @media (max-width:899px){.pill{font-size:11px;letter-spacing:.12em;padding:8px 12px}.lead{letter-spacing:.12em}}
   .proof-desk{display:none;margin-top:20px}
   .proof-mob{display:block}
   .proof-mob :global(.proof){margin:0 auto}
   @media (min-width:900px){.proof-desk{display:block}.proof-mob{display:none}}
 
-  .card{background:#fff;color:var(--ink);border-radius:24px;padding:22px 18px 22px;scroll-margin-top:12px;
+  .card{background:#fff;color:var(--ink);border-radius:4px;padding:22px 18px 22px;scroll-margin-top:12px;
     box-shadow:0 0 0 1px rgba(13,22,38,.07),0 2px 4px rgba(13,22,38,.04),0 40px 80px -36px rgba(13,22,38,.45)}
   @media (min-width:480px){.card{padding:30px 28px 26px}}
 
-  .how{background:#fff;border-top:1px solid var(--line);padding:64px 16px 72px}
+  .how{background:#d6d6d6;padding:64px 16px 72px}
   .how-in{max-width:1080px;margin:0 auto;text-align:center}
-  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brand)}
-  .how h2{font-family:var(--serif);font-weight:800;color:var(--black);font-size:clamp(27px,6vw,40px);line-height:1.12;letter-spacing:-.01em;margin-top:10px}
+  .eyebrow{font-family:var(--caps);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--brand)}
+  .how h2{font-family:var(--serif);font-weight:400;color:var(--black);font-size:clamp(28px,6vw,42px);line-height:1.12;margin-top:10px}
   .how ol{list-style:none;display:grid;gap:16px;margin-top:36px;text-align:left}
   @media (min-width:760px){.how ol{grid-template-columns:repeat(3,1fr);gap:20px}}
-  .how li{background:#f4f7fb;border:1px solid var(--line);border-radius:20px;padding:26px 24px}
-  .num{font-family:var(--display);font-size:30px;color:var(--brand)}
+  .how li{background:#fff;border:1px solid var(--line);border-radius:4px;padding:26px 24px}
+  .num{font-family:var(--display);font-size:32px;color:var(--brand)}
   .how h3{font-size:18px;font-weight:800;margin-top:10px}
   .how li p{color:var(--muted);margin-top:6px;line-height:1.55;font-size:15px}
-  .again{display:inline-block;margin-top:34px;padding:17px 30px;border-radius:14px;background:var(--brand);color:#fff;text-decoration:none;font-weight:800;
+  .again{display:inline-block;margin-top:34px;padding:17px 30px;border-radius:2px;background:var(--navy);color:#fff;text-decoration:none;font-family:var(--caps);font-size:15px;letter-spacing:.2em;text-transform:uppercase;
     transition:background .15s}
-  .again:hover{background:var(--brand-600)}
+  .again:hover{background:#000}
 
-  .foot{background:var(--black);color:rgba(255,255,255,.55);text-align:center;font-size:13px;padding:28px 16px calc(28px + env(safe-area-inset-bottom));display:grid;gap:6px}
+  .foot{background:#000;color:rgba(255,255,255,.55);text-align:center;font-size:13px;padding:28px 16px calc(28px + env(safe-area-inset-bottom));display:grid;gap:6px}
   .foot a{color:rgba(255,255,255,.8);text-decoration:none}
 </style>
