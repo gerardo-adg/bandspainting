@@ -1,6 +1,13 @@
 ---
 import { site } from '../site.config';
 
+// Ad tracking params copied from the landing URL into every lead.
+// Meta URL parameters: utm_campaign={{campaign.name}} utm_term={{adset.name}} utm_content={{ad.name}}
+const tracking = [
+  'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id',
+  'campaign_id', 'adset_id', 'ad_id', 'placement', 'site_source_name', 'fbclid',
+];
+
 const services = [
   { value: 'Exterior Painting', label: 'Exterior Painting', sub: 'Siding, trim & doors', perk: 'Free color consultation' },
   { value: 'Interior Painting', label: 'Interior Painting', sub: 'Walls, ceilings & trim', perk: 'Free color consultation' },
@@ -72,9 +79,7 @@ const tel = site.phone.replace(/[^\d+]/g, '');
       <input type="hidden" name="project" />
       <input type="hidden" name="timeline" />
       <input type="hidden" name="details" />
-      <input type="hidden" name="utm_source" /><input type="hidden" name="utm_medium" />
-      <input type="hidden" name="utm_campaign" /><input type="hidden" name="utm_content" />
-      <input type="hidden" name="fbclid" />
+      {tracking.map((k) => <input type="hidden" name={k} />)}
       <p class="hp"><label>Company <input name="company" tabindex="-1" autocomplete="off" /></label></p>
 
       <div class="field">
@@ -213,10 +218,17 @@ const tel = site.phone.replace(/[^\d+]/g, '');
   let current: number | 'done' = 1;
 
   // Carry ad tracking params into the lead
+  // (also remembered for the visit, in case the URL loses its query string)
   const qs = new URLSearchParams(location.search);
-  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'fbclid'].forEach((k) => {
-    const v = qs.get(k);
-    if (v) (form.elements.namedItem(k) as HTMLInputElement).value = v;
+  form.querySelectorAll<HTMLInputElement>('input[type=hidden]').forEach((input) => {
+    const k = input.name;
+    if (k === 'form-name' || k === 'project' || k === 'timeline' || k === 'details') return;
+    let v = qs.get(k);
+    try {
+      if (v) sessionStorage.setItem('bs_' + k, v);
+      else v = sessionStorage.getItem('bs_' + k);
+    } catch { /* storage blocked: URL value only */ }
+    if (v) input.value = v;
   });
 
   function show(step: number | 'done') {
