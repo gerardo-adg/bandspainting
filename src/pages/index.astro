@@ -80,7 +80,7 @@ const steps = [
   /* Mobile: lantern photo at the top, fading to charcoal behind the quiz */
   .hero{position:relative;color:#fff;background-color:var(--navy);
     background-image:linear-gradient(180deg,rgba(20,20,20,.5) 0,rgba(20,20,20,.72) 260px,var(--navy) 600px),var(--hero-sm);
-    background-size:100% 100%,auto 640px;background-position:center,62% top;background-repeat:no-repeat}
+    background-size:100% 100%,100% auto;background-position:center,center top;background-repeat:no-repeat}
   @media (min-width:900px){
     .hero{background-image:linear-gradient(90deg,rgba(20,20,20,.86) 0%,rgba(20,20,20,.72) 45%,rgba(20,20,20,.35) 100%),var(--hero-lg);
       background-size:100% 100%,cover;background-position:center,center 35%}
@@ -103,7 +103,7 @@ const steps = [
   .pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:2px;border:1px solid rgba(255,255,255,.5);
     font-family:var(--caps);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#fff}
   .pill svg{width:15px;height:15px;flex:none;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-  h1{font-family:var(--display);font-weight:400;font-size:clamp(36px,8.6vw,64px);line-height:1.08;margin:16px 0 0;color:#fff}
+  h1{font-family:var(--display);font-weight:400;-webkit-text-stroke:.022em currentColor;font-size:clamp(36px,8.6vw,64px);line-height:1.08;margin:16px 0 0;color:#fff}
   /* Light blue rule under "Painting Estimate" */
   h1 em{font-style:normal;display:inline-block;padding-bottom:6px;border-bottom:2px solid var(--accent)}
   .lead{margin-top:14px;font-family:var(--caps);font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.8)}
@@ -120,7 +120,7 @@ const steps = [
   .how{background:#d6d6d6;padding:64px 16px 72px}
   .how-in{max-width:1080px;margin:0 auto;text-align:center}
   .eyebrow{font-family:var(--caps);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--brand)}
-  .how h2{font-family:var(--serif);font-weight:400;color:var(--black);font-size:clamp(28px,6vw,42px);line-height:1.12;margin-top:10px}
+  .how h2{font-family:var(--serif);font-weight:400;-webkit-text-stroke:.02em currentColor;color:var(--black);font-size:clamp(28px,6vw,42px);line-height:1.12;margin-top:10px}
   .how ol{list-style:none;display:grid;gap:16px;margin-top:36px;text-align:left}
   @media (min-width:760px){.how ol{grid-template-columns:repeat(3,1fr);gap:20px}}
   .how li{background:#fff;border:1px solid var(--line);border-radius:4px;padding:26px 24px}
