@@ -6,7 +6,7 @@ export const site = {
   email: 'Bryana@bspaintinc.com',
   serviceArea: 'Sacramento & Surrounding Areas',
   phone: '(916) 868-9188',                  // shows call buttons; set to '' to hide
-  metaPixelId: '',                          // e.g. "123456789012345"
+  metaPixelId: '1546944783917781',          // B&S Painting Inc dataset (Meta Events Manager)
   webhookUrl: '',                           // optional GoHighLevel / Zapier / Make webhook
   googleReviewsUrl: 'https://share.google/2lyUkRZDrZYJc3wJj',   // Google Business Profile share link
 
