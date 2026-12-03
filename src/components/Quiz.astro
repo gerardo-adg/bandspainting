@@ -2,8 +2,8 @@
 import { site } from '../site.config';
 
 const services = [
-  { value: 'Exterior Painting', label: 'Exterior Painting', sub: 'Siding, trim & doors' },
-  { value: 'Interior Painting', label: 'Interior Painting', sub: 'Walls, ceilings & trim' },
+  { value: 'Exterior Painting', label: 'Exterior Painting', sub: 'Siding, trim & doors', perk: 'Free color consultation' },
+  { value: 'Interior Painting', label: 'Interior Painting', sub: 'Walls, ceilings & trim', perk: 'Free color consultation' },
   { value: 'Staining', label: 'Staining', sub: 'Decks, fences & wood' },
   { value: 'Siding & Decking', label: 'Siding & Decking', sub: 'Repair & replacement' },
   { value: 'Something Else', label: 'Something Else', sub: 'Drywall repair, dry rot repair, multiple projects & more' },
@@ -37,7 +37,7 @@ const tel = site.phone.replace(/[^\d+]/g, '');
     <div class="list" data-name="project" role="radiogroup" aria-label="Service">
       {services.map((sv) => (
         <button type="button" class="row" data-value={sv.value} role="radio" aria-checked="false">
-          <span class="txt"><strong>{sv.label}</strong><small>{sv.sub}</small></span>
+          <span class="txt"><strong>{sv.label}</strong><small>{sv.sub}</small>{sv.perk && <em class="perk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{sv.perk}</em>}</span>
           <span class="radio" aria-hidden="true"></span>
         </button>
       ))}
@@ -155,6 +155,10 @@ const tel = site.phone.replace(/[^\d+]/g, '');
   .txt{flex:1;display:flex;flex-direction:column;gap:2px}
   .txt strong{font-size:16px;font-weight:700}
   .txt small{font-size:13px;color:var(--muted)}
+  .perk{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:3px 9px 3px 7px;border-radius:2px;
+    background:var(--brand-50);color:var(--brand-600);font-style:normal;font-size:12px;font-weight:700;letter-spacing:.01em}
+  .perk svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .row.is-selected .perk{background:rgba(255,255,255,.14);color:#fff}
   .radio{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #c6ccd6;position:relative;transition:border-color .15s}
   .row.is-selected .radio{border-color:#fff}
   .row.is-selected .radio::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#fff}
