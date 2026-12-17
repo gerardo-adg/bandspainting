@@ -1,8 +1,10 @@
 ---
 import { site } from '../site.config';
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+interface Props { title: string; description: string; chat?: boolean }
+const { title, description, chat = false } = Astro.props;
 const pixelId = site.metaPixelId;
+// Chat widget only on pages that ask for it (kept off the quiz page)
+const chatWidgetId = chat ? site.chatWidgetId : '';
 ---
 <!doctype html>
 <html lang="en">
@@ -35,6 +37,11 @@ const pixelId = site.metaPixelId;
 </head>
 <body>
   <slot />
+  {chatWidgetId && (
+    <script is:inline src="https://widgets.leadconnectorhq.com/loader.js"
+      data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
+      data-widget-id={chatWidgetId}></script>
+  )}
 </body>
 </html>
 

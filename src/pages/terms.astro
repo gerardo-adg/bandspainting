@@ -1,0 +1,37 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../site.config';
+const biz = site.businessName;
+const tel = site.phone.replace(/[^\d+]/g, '');
+---
+<Legal title="Terms & Conditions" description={`Terms for using the ${biz} website and SMS messaging program.`}>
+  <p>These Terms &amp; Conditions apply to your use of the {biz} website and to our SMS (text message) program. By using this website or opting in to receive text messages, you agree to these terms.</p>
+
+  <h2>SMS messaging program</h2>
+  <ul>
+    <li><strong>Program name:</strong> {biz} Customer Notifications.</li>
+    <li><strong>Program description:</strong> If you opt in, {biz} will send you text messages about your estimate request, scheduling, appointment reminders and project updates. If you also opt in to marketing messages, we may send occasional special offers and seasonal promotions.</li>
+    <li><strong>How you opt in:</strong> by checking the SMS consent box(es) on our website form, or by texting us first and agreeing to receive messages. Consent is not a condition of any purchase or service.</li>
+    <li><strong>Message frequency:</strong> message frequency varies based on your request and project.</li>
+    <li><strong>Cost:</strong> message and data rates may apply. Check your mobile plan for details.</li>
+    <li><strong>Opting out:</strong> you can cancel at any time. Reply <strong>STOP</strong> to any message. You will receive one final message confirming you have been unsubscribed, and no further messages will be sent unless you opt in again.</li>
+    <li><strong>Help:</strong> reply <strong>HELP</strong> for assistance, or contact us at <a href={`tel:${tel}`}>{site.phone}</a> or <a href={`mailto:${site.email}`}>{site.email}</a>.</li>
+    <li><strong>Carriers:</strong> mobile carriers are not liable for delayed or undelivered messages.</li>
+    <li><strong>Privacy:</strong> your information is handled as described in our <a href="/privacy">Privacy Policy</a>. No mobile information will be shared with third parties or affiliates for marketing or promotional purposes.</li>
+  </ul>
+
+  <h2>Estimates</h2>
+  <p>Submitting a request through our website does not create a contract. Estimates are free and are based on an on-site visit. Pricing, scope and scheduling for any project are confirmed in a written estimate or agreement between you and {biz}.</p>
+
+  <h2>Website use</h2>
+  <p>You agree to use this website only for lawful purposes and to provide accurate information when submitting a request. Website content, including text, images and logos, belongs to {biz} or is used with permission and may not be copied without our consent.</p>
+
+  <h2>Disclaimer and limitation of liability</h2>
+  <p>This website and its content are provided "as is." To the extent permitted by law, {biz} is not liable for any indirect or consequential damages arising from your use of this website.</p>
+
+  <h2>Changes to these terms</h2>
+  <p>We may update these Terms &amp; Conditions from time to time. The "Last updated" date at the top shows when they were last changed.</p>
+
+  <h2>Contact us</h2>
+  <p>{biz}<br />{site.location}<br />Phone: <a href={`tel:${tel}`}>{site.phone}</a><br />Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+</Legal>

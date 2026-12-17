@@ -1,0 +1,52 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../site.config';
+const biz = site.businessName;
+---
+<Legal title="Privacy Policy" description={`How ${biz} collects, uses and protects your information, including SMS messaging.`}>
+  <p>{biz} ("we," "us," or "our") respects your privacy. This Privacy Policy explains what information we collect when you visit our website or request an estimate, how we use it, and the choices you have.</p>
+
+  <h2>Information we collect</h2>
+  <ul>
+    <li><strong>Information you give us:</strong> your name, phone number, email address, street address, the service you're interested in, your project timeline and any project details you share with us through our forms, chat or by phone.</li>
+    <li><strong>Information collected automatically:</strong> basic device and usage information such as browser type, pages visited and referring website, collected through cookies and similar technologies, including advertising tools such as the Meta Pixel.</li>
+  </ul>
+
+  <h2>How we use your information</h2>
+  <ul>
+    <li>To respond to your estimate request and contact you about your project</li>
+    <li>To schedule estimates and appointments and send reminders</li>
+    <li>To send text messages you have agreed to receive (see SMS messaging below)</li>
+    <li>To improve our website, services and advertising</li>
+    <li>To comply with legal obligations</li>
+  </ul>
+
+  <h2>SMS / text messaging</h2>
+  <p>If you opt in to receive text messages from {biz}, we will use your mobile number to send messages related to your estimate request, scheduling, appointment reminders and project updates, and, only if you separately opt in, occasional marketing messages. Message frequency varies. Message and data rates may apply. You can opt out at any time by replying <strong>STOP</strong>, and reply <strong>HELP</strong> for help.</p>
+  <p class="callout"><strong>No mobile information will be shared with third parties or affiliates for marketing or promotional purposes.</strong> Text messaging originator opt-in data and consent will not be shared with any third parties. Information may be shared with subcontractors that help us provide our services, such as customer service and messaging platforms, but never for their own marketing purposes.</p>
+
+  <h2>How we share information</h2>
+  <p>We do not sell or rent your personal information. We share information only with service providers who help us run our business (for example website hosting, customer relationship management and messaging tools), when required by law, or to protect our rights. Those providers may use your information only to provide services to us.</p>
+
+  <h2>Cookies and advertising</h2>
+  <p>We use cookies and similar technologies, including the Meta Pixel, to understand how visitors use our website and to measure and improve our advertising. You can control cookies through your browser settings.</p>
+
+  <h2>Data security and retention</h2>
+  <p>We use reasonable safeguards to protect your information. No method of transmission or storage is completely secure. We keep your information only as long as needed for the purposes described in this policy or as required by law.</p>
+
+  <h2>Your choices and rights</h2>
+  <ul>
+    <li>Reply <strong>STOP</strong> to any text message to stop receiving texts.</li>
+    <li>Ask us to access, correct or delete your personal information by contacting us using the details below.</li>
+    <li>California residents may have additional rights under the California Consumer Privacy Act (CCPA), including the right to know, delete and correct personal information. We do not sell or share personal information as those terms are defined by the CCPA.</li>
+  </ul>
+
+  <h2>Children's privacy</h2>
+  <p>Our website and services are not directed to children under 13, and we do not knowingly collect personal information from children.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>We may update this Privacy Policy from time to time. The "Last updated" date at the top shows when it was last changed.</p>
+
+  <h2>Contact us</h2>
+  <p>{biz}<br />{site.location}<br />Phone: <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a><br />Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+</Legal>

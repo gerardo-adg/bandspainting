@@ -104,9 +104,20 @@ const tel = site.phone.replace(/[^\d+]/g, '');
         <input id="address" name="address" autocomplete="street-address" placeholder="123 Main St, Sacramento" />
         <p class="err">Please enter your street address.</p>
       </div>
+      <div class="sms">
+        <label class="sms-opt">
+          <input type="checkbox" name="sms_consent_service" value="yes" />
+          <span>I consent to receive non-marketing text messages from {site.businessName} about my estimate request, scheduling, appointment reminders and project updates. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.</span>
+        </label>
+        <label class="sms-opt">
+          <input type="checkbox" name="sms_consent_marketing" value="yes" />
+          <span>I consent to receive marketing text messages, such as special offers and seasonal promotions, from {site.businessName}. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.</span>
+        </label>
+        <p class="sms-note">Consent to receive texts is optional and is not a condition of any purchase or service.</p>
+      </div>
       <button class="cta" type="submit"><span>Get My Free Estimate</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <p class="secure"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Your information is secure and never shared.</p>
-      <p class="consent">By submitting, you agree to be contacted by {site.businessName} by phone, text or email about your request.</p>
+      <p class="consent">By submitting, you agree to be contacted by {site.businessName} by phone or email about your request. See our <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</p>
     </form>
     <button type="button" class="back" data-back>← Back</button>
   </section>
@@ -188,6 +199,11 @@ const tel = site.phone.replace(/[^\d+]/g, '');
   .secure{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;font-size:13px;font-weight:600;color:#3d4757}
   .secure svg{width:15px;height:15px;fill:none;stroke:#1f9d55;stroke-width:2.2}
   .consent{margin-top:8px;font-size:11.5px;line-height:1.5;color:#8a93a3;text-align:center}
+  .consent a,.sms a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  .sms{display:grid;gap:10px;margin:4px 0 14px}
+  .sms-opt{display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:1.5;color:#4a5363;cursor:pointer}
+  .sms-opt input{flex:none;width:18px;height:18px;margin-top:1px;accent-color:var(--navy);cursor:pointer}
+  .sms-note{font-size:11.5px;color:#8a93a3}
   .back{display:block;margin:18px auto 0;background:none;border:0;cursor:pointer;font-size:14px;font-weight:600;color:var(--muted)}
   .back:hover{color:var(--ink)}
   .hp{position:absolute;left:-9999px}
@@ -329,6 +345,11 @@ const tel = site.phone.replace(/[^\d+]/g, '');
     btn.querySelector('span')!.textContent = 'Sending…';
 
     const data = new FormData(form);
+    // Record SMS consent explicitly (unchecked boxes are otherwise left out)
+    ['sms_consent_service', 'sms_consent_marketing'].forEach((k) => {
+      const box = form.elements.namedItem(k) as HTMLInputElement;
+      data.set(k, box.checked ? 'yes' : 'no');
+    });
     const payload: Record<string, string> = {};
     data.forEach((v, k) => { if (k !== 'company') payload[k] = String(v); });
     payload.submitted_at = new Date().toISOString();
