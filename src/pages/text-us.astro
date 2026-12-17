@@ -1,0 +1,27 @@
+---
+// A2P opt-in page: the GHL chat widget lives here (and only here).
+import Legal from '../layouts/Legal.astro';
+import { site } from '../site.config';
+const tel = site.phone.replace(/[^\d+]/g, '');
+---
+<Legal
+  title="Text B&S Painting"
+  subtitle="Quick questions, estimates, and scheduling by text"
+  description={`Text ${site.businessName} about your painting project. ${site.serviceArea}.`}
+  showUpdated={false}
+  chat
+>
+  <p>Have a question about interior or exterior painting, staining, or repairs? Tap the chat bubble in the bottom corner of this page, enter your name and phone number, and a member of our team will text you back.</p>
+
+  <div class="callout">
+    <strong>{site.businessName}</strong><br />
+    {site.address}<br />
+    Phone: <a href={`tel:${tel}`}>{site.phone}</a><br />
+    Email: <a href={`mailto:${site.email}`}>{site.email}</a><br />
+    {site.license}
+  </div>
+
+  <p>Text messaging is optional. Consent is not a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out or HELP for help. See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms &amp; Conditions</a>.</p>
+
+  <p>Prefer to talk? Call us at <a href={`tel:${tel}`}>{site.phone}</a>.</p>
+</Legal>

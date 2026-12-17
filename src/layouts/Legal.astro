@@ -3,12 +3,18 @@ import { Image } from 'astro:assets';
 import Base from './Base.astro';
 import { site } from '../site.config';
 import logo from '../assets/logo.png';
+import SiteFooter from '../components/SiteFooter.astro';
 
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
-const tel = site.phone.replace(/[^\d+]/g, '');
+interface Props {
+  title: string;
+  description: string;
+  subtitle?: string;
+  showUpdated?: boolean;   // "Last updated" line (policies only)
+  chat?: boolean;          // GHL chat widget (Text Us page only)
+}
+const { title, description, subtitle, showUpdated = true, chat = false } = Astro.props;
 ---
-<Base title={`${title} | ${site.businessName}`} description={description}>
+<Base title={`${title} | ${site.businessName}`} description={description} chat={chat}>
   <header class="topbar">
     <a href="/" class="topbar-in" aria-label={`${site.businessName} home`}>
       <Image src={logo} alt={site.businessName} height={72} densities={[1, 2]} class="logo" loading="eager" />
@@ -18,18 +24,15 @@ const tel = site.phone.replace(/[^\d+]/g, '');
   <main class="legal">
     <p class="eyebrow">{site.businessName}</p>
     <h1>{title}</h1>
-    <p class="updated">Last updated: {site.legalUpdated}</p>
+    {subtitle && <p class="subtitle">{subtitle}</p>}
+    {showUpdated && <p class="updated">Last updated: {site.legalUpdated}</p>}
     <div class="body">
       <slot />
     </div>
     <a class="back" href="/">← Back to your free estimate</a>
   </main>
 
-  <footer class="foot">
-    <p>© {new Date().getFullYear()} {site.businessName} · {site.serviceArea}</p>
-    {tel && <p><a href={`tel:${tel}`}>{site.phone}</a> · <a href={`mailto:${site.email}`}>{site.email}</a></p>}
-    <p class="legal-links"><a href="/privacy">Privacy Policy</a><span aria-hidden="true">·</span><a href="/terms">Terms &amp; Conditions</a></p>
-  </footer>
+  <SiteFooter />
 </Base>
 
 <style>
@@ -52,8 +55,5 @@ const tel = site.phone.replace(/[^\d+]/g, '');
   .back{display:inline-block;margin-top:40px;color:var(--brand);font-weight:700;text-decoration:none}
   .back:hover{text-decoration:underline}
 
-  .foot{background:#000;color:rgba(255,255,255,.55);text-align:center;font-size:13px;padding:28px 16px calc(28px + env(safe-area-inset-bottom));display:grid;gap:6px}
-  .foot a{color:rgba(255,255,255,.8);text-decoration:none}
-  .foot a:hover{text-decoration:underline}
-  .legal-links{display:flex;justify-content:center;gap:10px}
+  .subtitle{margin-top:8px;font-size:17px;color:var(--muted)}
 </style>

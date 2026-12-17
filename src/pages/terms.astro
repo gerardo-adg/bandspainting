@@ -11,7 +11,7 @@ const tel = site.phone.replace(/[^\d+]/g, '');
   <ul>
     <li><strong>Program name:</strong> {biz} Customer Notifications.</li>
     <li><strong>Program description:</strong> If you opt in, {biz} will send you text messages about your estimate request, scheduling, appointment reminders and project updates. If you also opt in to marketing messages, we may send occasional special offers and seasonal promotions.</li>
-    <li><strong>How you opt in:</strong> by opting in through our website chat widget, or by texting us first and agreeing to receive messages. Consent is not a condition of any purchase or service.</li>
+    <li><strong>How you opt in:</strong> by entering your name and phone number in the chat widget on our <a href="/text-us">Text Us</a> page, checking the consent box, and submitting. Consent is not a condition of any purchase or service.</li>
     <li><strong>Message frequency:</strong> message frequency varies based on your request and project.</li>
     <li><strong>Cost:</strong> message and data rates may apply. Check your mobile plan for details.</li>
     <li><strong>Opting out:</strong> you can cancel at any time. Reply <strong>STOP</strong> to any message. You will receive one final message confirming you have been unsubscribed, and no further messages will be sent unless you opt in again.</li>
@@ -33,5 +33,5 @@ const tel = site.phone.replace(/[^\d+]/g, '');
   <p>We may update these Terms &amp; Conditions from time to time. The "Last updated" date at the top shows when they were last changed.</p>
 
   <h2>Contact us</h2>
-  <p>{biz}<br />{site.location}<br />Phone: <a href={`tel:${tel}`}>{site.phone}</a><br />Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+  <p>{biz}<br />{site.address}<br />Phone: <a href={`tel:${tel}`}>{site.phone}</a><br />Email: <a href={`mailto:${site.email}`}>{site.email}</a><br />{site.license}</p>
 </Legal>

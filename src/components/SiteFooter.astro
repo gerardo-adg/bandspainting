@@ -1,0 +1,33 @@
+---
+import { site } from '../site.config';
+const tel = site.phone.replace(/[^\d+]/g, '');
+---
+<footer class="foot">
+  <p class="biz">
+    <span>{site.businessName}</span>
+    <span>{site.address}</span>
+    <span><a href={`tel:${tel}`}>{site.phone}</a></span>
+    <span><a href={`mailto:${site.email}`}>{site.email}</a></span>
+    <span>{site.license}</span>
+  </p>
+  <nav class="links" aria-label="Footer">
+    <a href="/">Home</a>
+    <a href="/text-us">Text Us</a>
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/terms">Terms &amp; Conditions</a>
+  </nav>
+  <p class="copy">© {new Date().getFullYear()} {site.businessName}</p>
+</footer>
+
+<style>
+  .foot{background:#000;color:rgba(255,255,255,.6);text-align:center;font-size:13px;line-height:1.6;
+    padding:30px 16px calc(30px + env(safe-area-inset-bottom));display:grid;gap:12px}
+  .biz{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}
+  .biz span{padding:0 10px}
+  .biz span + span{border-left:1px solid rgba(255,255,255,.25)}
+  .links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px}
+  a{color:rgba(255,255,255,.88);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .links a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.35)}
+  .copy{color:rgba(255,255,255,.45);font-size:12px}
+</style>

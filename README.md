@@ -29,7 +29,9 @@ To send leads to GoHighLevel or Zapier as well, set `webhookUrl`.
 - UTM parameters and `fbclid` are saved with each lead.
 
 ## A2P 10DLC / SMS (GoHighLevel)
-This landing page is **not** the A2P opt-in site. GHL reviews the domain's homepage, and this one has the quiz (which collects phone numbers), so it would fail with "Multiple opt-ins".
-A2P is handled by a separate text opt-in site (GHL chat widget + Privacy + Terms) deployed as its own Netlify site. Landing page leads get a phone call.
-- `/privacy` and `/terms` here are general policies for the funnel, linked in the footer and the form's consent line.
-- `chatWidgetId` in `src/site.config.ts` only loads on pages that pass `chat` to the Base layout; no page does right now.
+Same setup as Sky Roofing:
+- `/text-us` is the opt-in page: GHL chat widget (consent checkbox inside it), business details, consent line. The widget loads **only** on this page (`chat` prop on the layout).
+- `/privacy` and `/terms` contain the A2P wording (no-sharing line, SMS program terms). No widget.
+- Every page has the footer with legal name, address, phone, email, CSLB license and Home · Text Us · Privacy Policy · Terms & Conditions links (`src/components/SiteFooter.astro`).
+- Business details live in `src/site.config.ts` and must match the EIN letter / GHL Business Profile exactly.
+- `text-optin/` is a standalone fallback version of the opt-in site (separate Netlify deploy) in case GHL rejects the landing domain with "Multiple opt-ins".

@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Quiz from '../components/Quiz.astro';
 import Proof from '../components/Proof.astro';
 import Reviews from '../components/Reviews.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { site } from '../site.config';
 import logo from '../assets/logo.png';
 import heroDesk from '../assets/photos/hero-desktop.jpg';   // B&S job photo from their website
@@ -62,11 +63,7 @@ const steps = [
     </div>
   </section>
 
-  <footer class="foot">
-    <p>© {new Date().getFullYear()} {site.businessName} · {site.serviceArea}</p>
-    {tel && <p><a href={`tel:${tel}`}>{site.phone}</a></p>}
-    <p class="legal-links"><a href="/privacy">Privacy Policy</a><span aria-hidden="true">·</span><a href="/terms">Terms &amp; Conditions</a></p>
-  </footer>
+  <SiteFooter />
 </Base>
 
 <style>
@@ -132,8 +129,4 @@ const steps = [
     transition:background .15s}
   .again:hover{background:#000}
 
-  .foot{background:#000;color:rgba(255,255,255,.55);text-align:center;font-size:13px;padding:28px 16px calc(28px + env(safe-area-inset-bottom));display:grid;gap:6px}
-  .foot a{color:rgba(255,255,255,.8);text-decoration:none}
-  .foot a:hover{text-decoration:underline}
-  .legal-links{display:flex;justify-content:center;gap:10px}
 </style>
