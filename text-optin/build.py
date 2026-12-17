@@ -17,7 +17,7 @@ BIZ = {
     "city_line": "Sacramento, CA 95828",
     "phone": "(916) 868-9188",
     "email": "Bryana@bspaintinc.com",
-    "license": "",  # CSLB license number, e.g. "CSLB #1234567". Shown only when filled in.
+    "license": "CSLB License #1097013",  # shown on every page when filled in
     "widget_id": "6b22d8bb68337cc8e47c3914",  # GoHighLevel chat widget
     "updated": "December 17, 2026",
 }
