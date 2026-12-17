@@ -8,7 +8,7 @@ interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 const tel = site.phone.replace(/[^\d+]/g, '');
 ---
-<Base title={`${title} | ${site.businessName}`} description={description} chat>
+<Base title={`${title} | ${site.businessName}`} description={description}>
   <header class="topbar">
     <a href="/" class="topbar-in" aria-label={`${site.businessName} home`}>
       <Image src={logo} alt={site.businessName} height={72} densities={[1, 2]} class="logo" loading="eager" />
@@ -52,7 +52,7 @@ const tel = site.phone.replace(/[^\d+]/g, '');
   .back{display:inline-block;margin-top:40px;color:var(--brand);font-weight:700;text-decoration:none}
   .back:hover{text-decoration:underline}
 
-  .foot{background:#000;color:rgba(255,255,255,.55);text-align:center;font-size:13px;padding:28px 16px calc(96px + env(safe-area-inset-bottom));display:grid;gap:6px}
+  .foot{background:#000;color:rgba(255,255,255,.55);text-align:center;font-size:13px;padding:28px 16px calc(28px + env(safe-area-inset-bottom));display:grid;gap:6px}
   .foot a{color:rgba(255,255,255,.8);text-decoration:none}
   .foot a:hover{text-decoration:underline}
   .legal-links{display:flex;justify-content:center;gap:10px}

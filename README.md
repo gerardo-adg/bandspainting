@@ -28,9 +28,8 @@ To send leads to GoHighLevel or Zapier as well, set `webhookUrl`.
 - Meta Pixel `PageView` fires on load and `Lead` fires on submit (once `metaPixelId` is set).
 - UTM parameters and `fbclid` are saved with each lead.
 
-## A2P 10DLC / SMS compliance (GoHighLevel)
-- `/privacy` (Privacy Policy) and `/terms` (Terms & Conditions, with the SMS program terms) are linked in the footer and the form's consent line.
-- The contact step has two optional, unchecked SMS consent checkboxes (non-marketing and marketing). Every lead records `sms_consent_service` / `sms_consent_marketing` as `yes` or `no`.
-- The GoHighLevel chat widget (`chatWidgetId` in `src/site.config.ts`) loads only on the Privacy and Terms pages, not on the quiz page.
-- Legal page details (location, "last updated" date, email, phone) come from `src/site.config.ts`.
-
+## A2P 10DLC / SMS (GoHighLevel)
+This landing page is **not** the A2P opt-in site. GHL reviews the domain's homepage, and this one has the quiz (which collects phone numbers), so it would fail with "Multiple opt-ins".
+A2P is handled by a separate text opt-in site (GHL chat widget + Privacy + Terms) deployed as its own Netlify site. Landing page leads get a phone call.
+- `/privacy` and `/terms` here are general policies for the funnel, linked in the footer and the form's consent line.
+- `chatWidgetId` in `src/site.config.ts` only loads on pages that pass `chat` to the Base layout; no page does right now.
